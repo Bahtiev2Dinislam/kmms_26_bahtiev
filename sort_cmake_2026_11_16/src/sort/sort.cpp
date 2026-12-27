@@ -316,3 +316,133 @@ void bdv::heap_sort(int* arr, const int size) {
 		}
 }
 
+
+void intro_sort_recursive(int* arr, const int beg,
+				const int end, const int depth) {
+		if (beg >= end) {
+				return;
+		}
+		const int size = end - beg + 1;
+		if (size <= 16) {
+				bdv::insertion_sort(arr + beg, size);
+				return;
+		}
+		if (depth == 0) {
+				bdv::heap_sort(arr + beg, size);
+				return;
+		}
+		int a = arr[beg];
+		int b = arr[beg + (end - beg) / 2];
+		int c = arr[end];
+		int pivot;
+		if ((a <= b and b <= c) or (c <= b and b <= a)) {
+				pivot = b;
+		} else if ((b <= a and a <= c) or (c <= a and a <= b)) {
+				pivot = a;
+		} else {
+				pivot = c;
+		}
+		int i = beg;
+		int j = end;
+		while (i <= j) {
+				while (arr[i] < pivot) {
+						i++;
+				}
+				while (arr[j] > pivot) {
+						j--;
+				}
+				if (i <= j) {
+						int temp = arr[i];
+						arr[i] = arr[j];
+						arr[j] = temp;
+						i++;
+						j--;
+				}
+		}
+		if (beg < j) {
+				intro_sort_recursive(arr, beg, j, depth - 1);
+		}
+		if (i < end) {
+				intro_sort_recursive(arr, i, end, depth - 1);
+		}
+}
+
+
+void bdv::intro_sort(int* arr, const int size) {
+		int depth = 0;
+
+		for (int n = size; n > 1; n /= 2) {
+				depth += 2;
+		}
+
+		intro_sort_recursive(arr, 0, size - 1, depth);
+}
+
+
+void msd_sort_recursive(int* arr, const int beg, const int end, const int divisor) {
+		if (beg >= end or divisor == 0) return;
+
+		int pos = beg;
+
+		for (int digit = -9; digit <= 9; digit++) {
+				int start = pos;
+
+				for (int i = start; i <= end; i++) {
+						if (arr[i] / divisor % 10 == digit) {
+								int temp = arr[pos];
+								arr[pos] = arr[i];
+								arr[i] = temp;
+								pos++;
+						}
+				}
+
+				msd_sort_recursive(arr, start, pos - 1, divisor / 10);
+		}
+}
+
+
+void bdv::msd_sort(int* arr, const int size) {
+		int divisor = 1;
+		for (int i = 0; i < size; i++) {
+				while (arr[i] / divisor >= 10 or arr[i] / divisor <= -10) {
+						divisor *= 10;
+				}
+		}
+		
+		msd_sort_recursive(arr, 0, size - 1, divisor);
+}
+
+
+void bdv::lsd_sort(int* arr, const int size) {
+		if (size < 2) return;
+
+		int max_divisor = 1;
+		for (int i = 0; i < size; i++) {
+				while (arr[i] / max_divisor >= 10 or arr[i] / max_divisor <= -10) {
+						max_divisor *= 10;
+				}
+		}
+
+		int* buf = new int[size];
+		int divisor = 1;
+		while (true) {
+				int pos = 0;
+				for(int digit = -9; digit <= 9; digit++) {
+						for (int i = 0; i < size; i++) {
+								if (arr[i] / divisor % 10 == digit) {
+										buf[pos] = arr[i];
+										pos++;
+								}
+						}
+				}
+				for (int i = 0; i < size; i++) {
+						arr[i] = buf[i];
+				}
+				if (divisor == max_divisor) break;
+
+				divisor *= 10;
+		}
+
+		delete[] buf;
+}
+

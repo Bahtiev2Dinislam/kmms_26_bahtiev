@@ -194,3 +194,44 @@ target_link_libraries(test_heap_sort
 add_test(test_heap_sort test_heap_sort)
 
 
+set(SOURCES
+		test_intro_sort.cpp
+)
+
+add_executable(test_intro_sort ${SOURCES})
+
+target_link_libraries(test_intro_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_intro_sort test_intro_sort)
+
+
+set(SOURCES
+		test_msd_sort.cpp
+)
+
+add_executable(test_msd_sort ${SOURCES})
+
+target_link_libraries(test_msd_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_msd_sort test_msd_sort)
+
+
+set(SOURCES
+		test_lsd_sort.cpp
+)
+
+add_executable(test_lsd_sort ${SOURCES})
+
+target_link_libraries(test_lsd_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_lsd_sort test_lsd_sort)
+
