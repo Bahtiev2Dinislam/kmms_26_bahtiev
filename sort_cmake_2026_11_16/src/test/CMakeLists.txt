@@ -11,3 +11,15 @@ target_link_libraries(test_bubble_sort_classic
 
 add_test(test_bubble_sort_classic test_bubble_sort_classic)
 
+set (SOURCES
+		test_bubble_sort_no_swaped_opt.cpp
+)
+
+add_executable(test_bubble_sort_no_swaped_opt ${SOURCES})
+
+target_link_libraries(test_bubble_sort_no_swaped_opt
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_bubble_sort_no_swaped_opt test_bubble_sort_no_swaped_opt)
