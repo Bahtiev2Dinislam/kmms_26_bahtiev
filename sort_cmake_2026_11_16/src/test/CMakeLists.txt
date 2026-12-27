@@ -23,3 +23,16 @@ target_link_libraries(test_bubble_sort_no_swaped_opt
 )
 
 add_test(test_bubble_sort_no_swaped_opt test_bubble_sort_no_swaped_opt)
+
+set(SOURCES
+		test_bubble_sort_right_border_opt.cpp
+)
+
+add_executable(test_bubble_sort_right_border_opt ${SOURCES})
+
+target_link_libraries(test_bubble_sort_right_border_opt
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_bubble_sort_right_border_opt test_bubble_sort_right_border_opt)

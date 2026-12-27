@@ -28,3 +28,19 @@ void bdv::bubble_sort_no_swaped_opt(int* arr, const int size) {
 
 }
 
+void bdv::bubble_sort_right_border_opt(int* arr, const int size) {
+		int right = size - 1;
+
+		while (right > 0) {
+				int last_swap = 0;
+				for (int i = 0; i < right; i++) {
+						if (arr[i] > arr[i+1]) {
+								int temp = arr[i];
+								arr[i] = arr[i+1];
+								arr[i+1] = temp;
+								last_swap = i;
+						}
+				}
+				right = last_swap;
+		}
+}
