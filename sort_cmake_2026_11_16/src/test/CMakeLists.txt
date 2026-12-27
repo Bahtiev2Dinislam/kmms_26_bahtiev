@@ -11,6 +11,7 @@ target_link_libraries(test_bubble_sort_classic
 
 add_test(test_bubble_sort_classic test_bubble_sort_classic)
 
+
 set (SOURCES
 		test_bubble_sort_no_swaped_opt.cpp
 )
@@ -23,6 +24,7 @@ target_link_libraries(test_bubble_sort_no_swaped_opt
 )
 
 add_test(test_bubble_sort_no_swaped_opt test_bubble_sort_no_swaped_opt)
+
 
 set(SOURCES
 		test_bubble_sort_right_border_opt.cpp
@@ -37,6 +39,7 @@ target_link_libraries(test_bubble_sort_right_border_opt
 
 add_test(test_bubble_sort_right_border_opt test_bubble_sort_right_border_opt)
 
+
 set(SOURCES
 		test_shaker_sort.cpp
 )
@@ -49,3 +52,17 @@ target_link_libraries(test_shaker_sort
 )
 
 add_test(test_shaker_sort test_shaker_sort)
+
+
+set(SOURCES
+		test_shaker_sort_right_border_opt.cpp
+)
+
+add_executable(test_shaker_sort_right_border_opt ${SOURCES})
+
+target_link_libraries(test_shaker_sort_right_border_opt
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_shaker_sort_right_border_opt test_shaker_sort_right_border_opt)
