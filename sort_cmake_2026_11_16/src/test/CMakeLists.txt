@@ -36,3 +36,16 @@ target_link_libraries(test_bubble_sort_right_border_opt
 )
 
 add_test(test_bubble_sort_right_border_opt test_bubble_sort_right_border_opt)
+
+set(SOURCES
+		test_shaker_sort.cpp
+)
+
+add_executable(test_shaker_sort ${SOURCES})
+
+target_link_libraries(test_shaker_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_shaker_sort test_shaker_sort)
