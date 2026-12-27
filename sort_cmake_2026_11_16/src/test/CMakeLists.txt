@@ -66,3 +66,74 @@ target_link_libraries(test_shaker_sort_right_border_opt
 )
 
 add_test(test_shaker_sort_right_border_opt test_shaker_sort_right_border_opt)
+
+
+set(SOURCES
+		test_odd_even_sort.cpp
+)
+
+add_executable(test_odd_even_sort ${SOURCES})
+
+target_link_libraries(test_odd_even_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_odd_even_sort test_odd_even_sort)
+
+
+set(SOURCES
+		test_comb_sort.cpp
+)
+
+add_executable(test_comb_sort ${SOURCES})
+
+target_link_libraries(test_comb_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_comb_sort test_comb_sort)
+
+
+set(SOURCES
+		test_selection_sort.cpp
+)
+
+add_executable(test_selection_sort ${SOURCES})
+
+target_link_libraries(test_selection_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_selection_sort test_selection_sort)
+
+
+set(SOURCES
+		test_insertion_sort.cpp
+)
+
+add_executable(test_insertion_sort ${SOURCES})
+
+target_link_libraries(test_insertion_sort
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_insertion_sort test_insertion_sort)
+
+
+set(SOURCES
+		test_insertion_sort_bin.cpp
+)
+
+add_executable(test_insertion_sort_bin ${SOURCES})
+
+target_link_libraries(test_insertion_sort_bin
+		gtest
+		${SORT_LIB}
+)
+
+add_test(test_insertion_sort_bin test_insertion_sort_bin)
+
