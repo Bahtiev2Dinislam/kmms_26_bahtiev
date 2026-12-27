@@ -191,3 +191,128 @@ void bdv::insertion_sort_bin(int* arr, const int size) {
 				}
 		}
 }
+
+
+void bdv::shell_sort(int* arr, const int size) {
+		int step = size / 2;
+		while (step > 0) {
+				for (int i = step; i < size; i++) {
+						int j = i;
+						int x = arr[j];
+						while (j >= step && x < arr[j - step]) {
+								arr[j] = arr[j - step];
+								j -= step;
+						}
+						arr[j] = x;
+				}
+				step /= 2;
+		}
+}
+
+
+void bdv::quick_sort(int* arr, const int beg, const int end) {
+		if (beg >= end) return;
+
+		int a = arr[beg];
+		int b = arr[beg + (end - beg) / 2];
+		int c = arr[end];
+
+		int pivot;
+
+		if ((a <= b and b <= c) or (c <= b and b <= a)) {
+				pivot = b;
+		} else if ((b <= a and a <= c) or (c <= a and a <= b)) {
+				pivot = a;
+		} else {
+				pivot = c;
+		}
+
+		int i = beg;
+		int j = end;
+
+		while (i <= j) {
+				while (arr[i] < pivot) i++;
+				while (arr[j] > pivot) j--;
+
+				if (i <= j) {
+						int temp = arr[i];
+						arr[i] = arr[j];
+						arr[j] = temp;
+						i++;
+						j--;
+				}
+		}
+
+		if (beg < j) quick_sort(arr, beg, j);
+		if (i < end) quick_sort(arr, i, end);
+}
+
+
+void merge(int* arr, int* buf, const int beg, const int mid, const int end) {
+		int i = beg, j = mid + 1, k = beg;
+
+		while (i <= mid and j <= end) {
+				if (arr[i] < arr[j]) buf[k++] = arr[i++];
+				else buf[k++] = arr[j++];
+		}
+
+		if (i > mid) {
+				while (j <= end) buf[k++] = arr[j++];
+		} else {
+				while (i <= mid) buf[k++] = arr[i++];
+		}
+
+		for (i = beg; i <= end; i++) arr[i] = buf[i];
+}
+
+
+void bdv::merge_sort(int* arr, int* buf, const int beg, const int end) {
+		if (beg >= end) return;
+
+		int mid = (beg + end) / 2;
+
+		merge_sort(arr, buf, beg, mid);
+		merge_sort(arr, buf, mid + 1, end);
+
+		merge(arr, buf, beg, mid, end);
+}
+
+
+void heapify(int* arr, const int size, const int current_root) {
+		if (current_root >= size / 2) return;
+
+		int max = current_root;
+		int left = 2 * current_root + 1;
+		int right = 2 * current_root + 2;
+
+		if (arr[left] > arr[max]) {
+				max = left;
+		}
+
+		if (right < size and arr[right] > arr[max]) {
+				max = right;
+		}
+
+		if (max != current_root) {
+				int temp = arr[current_root];
+				arr[current_root] = arr[max];
+				arr[max] = temp;
+
+				heapify(arr, size, max);
+		}
+}
+
+void bdv::heap_sort(int* arr, const int size) {
+		for (int i = size / 2 - 1; i >= 0; i--) {
+				heapify(arr, size, i);
+		}
+
+		for (int i = size - 1; i > 0; i--) {
+				int temp = arr[0];
+				arr[0] = arr[i];
+				arr[i] = temp;
+
+				heapify(arr, i, 0);
+		}
+}
+

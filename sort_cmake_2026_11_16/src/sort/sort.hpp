@@ -11,5 +11,9 @@ namespace bdv {
 		void selection_sort(int* arr, const int size);
 		void insertion_sort(int* arr, const int size);
 		void insertion_sort_bin(int* arr, const int size);
+		void shell_sort(int* arr, const int size);
+		void quick_sort(int* arr, const int beg, const int end);
+		void merge_sort(int* arr, int* buf, const int beg, const int end);
+		void heap_sort(int* arr, const int size);
 }
 
